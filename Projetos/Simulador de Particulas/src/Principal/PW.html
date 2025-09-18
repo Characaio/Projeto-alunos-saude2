@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <label>Coloque um número<input id="valor"type="text"></label><br><br>
+    <p id="resposta1"> </p>
+    <p id="resposta2"> </p>
+    <label>Coloque sua primeira nota<input id="valor1" type="text"></label><br><br>
+    <label>Coloque sua segunda nota<input id="valor2" type="text"></label><br><br>
+    <label>Coloque sua terceira nota<input id="valor3" type="text"></label><br><br>
+    <label>Coloque sua quarta nota<input id="valor4" type="text"></label><br><br>
+    <p id="resposta3"></p>
+
+    <label>Coloque sua idade: <input type="text" id="idade"></label>
+    <p id ="resposta4"></p>
+    <button onclick="verificar_numero()"> Verificar Numero</button>
+    <script>
+        function verificar_numero(){
+               var total;
+               var Par
+
+               Valor = document.getElementById("valor").value
+               console.log(Valor)
+               resultado = ''
+               if (Valor > 0){
+                    Tipo = 'Positivo'
+               } else if (Valor < 0){
+                    Tipo = 'Negativo'
+               } else if (Valor === 0){
+                    Tipo = 'Zero'
+               } else{
+                    Tipo = "invalido"
+               }
+               if (Valor%2 === 0){
+                    Par = "Par"
+               } else{
+                    Par = "Impar"
+               }
+               document.getElementById("resposta1").innerText = "Esse resultado é " + Tipo
+               document.getElementById("resposta2").innerText = "Esse numero é " + Par
+
+               console.log("QUE LINDOOOOOOOOOOOOOOOOOOO")
+
+               v1 = parseInt(document.getElementById("valor1").value)
+               v2 = parseInt(document.getElementById("valor2").value)
+               v3 = parseInt(document.getElementById("valor3").value)
+               v4 = parseInt(document.getElementById("valor4").value)
+
+               total = (v1 + v2 + v3 + v4) / 4
+
+               document.getElementById("resposta3").innerText = total
+
+               idade = document.getElementById("idade").value
+            let faixaetaria;
+
+            if (idade >= 5 && idade <= 10) {
+                faixaetaria = "infantil"
+            } else if (idade >= 11 && idade <= 17) {
+                faixaetaria = "juvenil"
+            } else if (idade >= 18 && idade <= 59) {
+                faixaetaria = "adulto"
+            } else if (idade >= 60) {
+                faixaetaria = "Sênior"
+            } else {
+                faixaetaria = "Fora da Categoria"
+            }
+               document.getElementById("resposta4").innerText = "Você é da faixa etária de: " + faixaetaria
+        }
+    </script>
+</body>
+</html>
